@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="auth-box">
+            <form id="login-form">
+                <h2>Login</h2>
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button type="submit">Login</button>
+                <p onclick="toggleAuth()">Don't have an account? Sign Up</p>
+            </form>
+
+            <form id="signup-form" class="hidden">
+                <h2>Sign Up</h2>
+                <input type="text" id="signup-name" placeholder="Name" required>
+                <input type="email" id="signup-email" placeholder="Email" required>
+                <input type="password" id="signup-password" placeholder="Password" required>
+                <button type="submit">Sign Up</button>
+                <p onclick="toggleAuth()">Already have an account? Login</p>
+            </form>
+        </div>
+
+        <div id="dashboard" class="hidden">
+            <div class="dash-header">
+                <h2>Dashboard</h2>
+                <button onclick="logout()">Logout</button>
+            </div>
+            <button class="add-btn" onclick="showAddModal()">+ ADD subuser</button>
+            <table id="user-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="user-list"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="user-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modal-title">Add User</h3>
+            <form id="user-form">
+                <input type="hidden" id="edit-id">
+                <input type="text" id="user-name" placeholder="Name" required>
+                <input type="email" id="user-email" placeholder="Email" required>
+                <input type="text" id="user-dept" placeholder="Department" required>
+                <button type="submit">Save</button>
+                <button type="button" onclick="closeModal()">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    
+    <div id="delete-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Confirm Delete</h3>
+            <p>Are you sure you want to remove this user?</p>
+            <div class="modal-buttons">
+                <button id="confirm-delete-btn" class="btn-danger">Delete Now</button>
+                <button type="button" onclick="closeDeleteModal()" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
